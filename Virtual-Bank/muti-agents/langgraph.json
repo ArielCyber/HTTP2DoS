@@ -1,0 +1,13 @@
+{
+  "name": "bank-agent-simulation",
+  "entrypoint": "main.py",
+  "env": ".env",
+  "dependencies": [
+    "langchain",
+    "langgraph",
+    "langsmith"
+  ],
+  "graphs": {
+    "BankAgentGraph": "graph/bank_state_graph.py:build_graph"
+  }
+}

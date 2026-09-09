@@ -1,0 +1,12 @@
+[
+    {
+        "account_number": 2,
+        "transaction_partner_account_number": 1,
+        "amount": 500
+    },
+    {
+        "account_number": 2,
+        "transaction_partner_account_number": 1,
+        "amount": 500
+    }
+]

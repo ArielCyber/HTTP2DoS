@@ -1,0 +1,11 @@
+# Start from the official Envoy image
+FROM envoyproxy/envoy:v1.28-latest
+
+# Switch to the root user to install packages
+USER root
+
+# Install iproute2 which provides the 'ip' command, then clean up
+RUN apt-get update && apt-get install -y --no-install-recommends iproute2 && rm -rf /var/lib/apt/lists/*
+
+# Switch back to the non-privileged envoy user to run the application
+USER envoy

@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+openapi_client/
+*.pyc
+*.pyo
+*.egg-info/
+.env 

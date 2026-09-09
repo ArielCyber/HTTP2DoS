@@ -1,0 +1,3332 @@
+openapi: 3.0.2
+info:
+  title: ''
+  version: ''
+paths:
+  /:
+    get:
+      operationId: listListApiUrls
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {}
+          description: ''
+      tags:
+      - ''
+  /admin/users/:
+    get:
+      operationId: listUsers
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+          description: ''
+      tags:
+      - admin
+    post:
+      operationId: createUser
+      description: ''
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/User'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+      tags:
+      - admin
+  /admin/users/{id}/:
+    get:
+      operationId: retrieveUser
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this user.
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+      tags:
+      - admin
+    put:
+      operationId: updateUser
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this user.
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/User'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+      tags:
+      - admin
+    patch:
+      operationId: partialUpdateUser
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this user.
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/User'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+      tags:
+      - admin
+    delete:
+      operationId: destroyUser
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this user.
+        schema:
+          type: string
+      responses:
+        '204':
+          description: ''
+      tags:
+      - admin
+  /admin/accounts/:
+    get:
+      operationId: listAccounts
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Account'
+          description: ''
+      tags:
+      - admin
+    post:
+      operationId: createAccount
+      description: ''
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Account'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Account'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Account'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
+      tags:
+      - admin
+  /admin/accounts/{id}/:
+    get:
+      operationId: retrieveAccount
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this account.
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
+      tags:
+      - admin
+    put:
+      operationId: updateAccount
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this account.
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Account'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Account'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Account'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
+      tags:
+      - admin
+    patch:
+      operationId: partialUpdateAccount
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this account.
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Account'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Account'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Account'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
+      tags:
+      - admin
+    delete:
+      operationId: destroyAccount
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this account.
+        schema:
+          type: string
+      responses:
+        '204':
+          description: ''
+      tags:
+      - admin
+  /admin/debit-cards/:
+    get:
+      operationId: listDebitCards
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DebitCard'
+          description: ''
+      tags:
+      - admin
+    post:
+      operationId: createDebitCard
+      description: ''
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DebitCard'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DebitCard'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DebitCard'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DebitCard'
+          description: ''
+      tags:
+      - admin
+  /admin/debit-cards/{id}/:
+    get:
+      operationId: retrieveDebitCard
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this debit card.
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DebitCard'
+          description: ''
+      tags:
+      - admin
+    put:
+      operationId: updateDebitCard
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this debit card.
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DebitCard'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DebitCard'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DebitCard'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DebitCard'
+          description: ''
+      tags:
+      - admin
+    patch:
+      operationId: partialUpdateDebitCard
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this debit card.
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DebitCard'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DebitCard'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DebitCard'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DebitCard'
+          description: ''
+      tags:
+      - admin
+    delete:
+      operationId: destroyDebitCard
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this debit card.
+        schema:
+          type: string
+      responses:
+        '204':
+          description: ''
+      tags:
+      - admin
+  /admin/notifications/:
+    get:
+      operationId: listNotifications
+      description: ''
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - count
+                - results
+                properties:
+                  count:
+                    type: integer
+                    example: 123
+                  next:
+                    type: string
+                    nullable: true
+                    format: uri
+                    example: http://api.example.org/accounts/?page=4
+                  previous:
+                    type: string
+                    nullable: true
+                    format: uri
+                    example: http://api.example.org/accounts/?page=2
+                  results:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Notification'
+          description: ''
+      tags:
+      - admin
+    post:
+      operationId: createNotification
+      description: ''
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Notification'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Notification'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Notification'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
+          description: ''
+      tags:
+      - admin
+  /admin/notifications/{id}/:
+    get:
+      operationId: retrieveNotification
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this notification.
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
+          description: ''
+      tags:
+      - admin
+    put:
+      operationId: updateNotification
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this notification.
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Notification'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Notification'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Notification'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
+          description: ''
+      tags:
+      - admin
+    patch:
+      operationId: partialUpdateNotification
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this notification.
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Notification'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Notification'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Notification'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
+          description: ''
+      tags:
+      - admin
+    delete:
+      operationId: destroyNotification
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this notification.
+        schema:
+          type: string
+      responses:
+        '204':
+          description: ''
+      tags:
+      - admin
+  /admin/transactions/:
+    get:
+      operationId: listTransactions
+      description: ''
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - count
+                - results
+                properties:
+                  count:
+                    type: integer
+                    example: 123
+                  next:
+                    type: string
+                    nullable: true
+                    format: uri
+                    example: http://api.example.org/accounts/?page=4
+                  previous:
+                    type: string
+                    nullable: true
+                    format: uri
+                    example: http://api.example.org/accounts/?page=2
+                  results:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Transaction'
+          description: ''
+      tags:
+      - admin
+    post:
+      operationId: createTransaction
+      description: ''
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Transaction'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Transaction'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Transaction'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+          description: ''
+      tags:
+      - admin
+  /admin/transactions/{id}/:
+    get:
+      operationId: retrieveTransaction
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this transaction.
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+          description: ''
+      tags:
+      - admin
+    put:
+      operationId: updateTransaction
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this transaction.
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Transaction'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Transaction'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Transaction'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+          description: ''
+      tags:
+      - admin
+    patch:
+      operationId: partialUpdateTransaction
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this transaction.
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Transaction'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Transaction'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Transaction'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+          description: ''
+      tags:
+      - admin
+    delete:
+      operationId: destroyTransaction
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this transaction.
+        schema:
+          type: string
+      responses:
+        '204':
+          description: ''
+      tags:
+      - admin
+  /auth/verify/:
+    get:
+      operationId: retrieveUser
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+      tags:
+      - auth
+  /auth/logout/:
+    get:
+      operationId: listLogouts
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {}
+          description: ''
+      tags:
+      - auth
+  /accounts/:
+    get:
+      operationId: listAccounts
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Account'
+          description: ''
+      tags:
+      - accounts
+  /accounts/{number}/:
+    get:
+      operationId: retrieveAccount
+      description: ''
+      parameters:
+      - name: number
+        in: path
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
+      tags:
+      - accounts
+    put:
+      operationId: updateAccount
+      description: ''
+      parameters:
+      - name: number
+        in: path
+        required: true
+        description: ''
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Account'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Account'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Account'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
+      tags:
+      - accounts
+    patch:
+      operationId: partialUpdateAccount
+      description: ''
+      parameters:
+      - name: number
+        in: path
+        required: true
+        description: ''
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Account'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Account'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Account'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
+      tags:
+      - accounts
+    delete:
+      operationId: destroyAccount
+      description: ''
+      parameters:
+      - name: number
+        in: path
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '204':
+          description: ''
+      tags:
+      - accounts
+  /debit-cards/:
+    get:
+      operationId: listDebitCards
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DebitCard'
+          description: ''
+      tags:
+      - debit-cards
+  /debit-cards/{number}/:
+    get:
+      operationId: retrieveDebitCard
+      description: ''
+      parameters:
+      - name: number
+        in: path
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DebitCard'
+          description: ''
+      tags:
+      - debit-cards
+  /debit-cards/transactions/:
+    get:
+      operationId: listTransfers
+      description: ''
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - count
+                - results
+                properties:
+                  count:
+                    type: integer
+                    example: 123
+                  next:
+                    type: string
+                    nullable: true
+                    format: uri
+                    example: http://api.example.org/accounts/?page=4
+                  previous:
+                    type: string
+                    nullable: true
+                    format: uri
+                    example: http://api.example.org/accounts/?page=2
+                  results:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Transfer'
+          description: ''
+      tags:
+      - debit-cards
+  /debit-cards/transactions/{identifier}/:
+    get:
+      operationId: retrieveTransfer
+      description: ''
+      parameters:
+      - name: identifier
+        in: path
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transfer'
+          description: ''
+      tags:
+      - debit-cards
+  /deposits/:
+    get:
+      operationId: listTransactions
+      description: ''
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - count
+                - results
+                properties:
+                  count:
+                    type: integer
+                    example: 123
+                  next:
+                    type: string
+                    nullable: true
+                    format: uri
+                    example: http://api.example.org/accounts/?page=4
+                  previous:
+                    type: string
+                    nullable: true
+                    format: uri
+                    example: http://api.example.org/accounts/?page=2
+                  results:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Transaction'
+          description: ''
+      tags:
+      - deposits
+  /deposits/{identifier}/:
+    get:
+      operationId: retrieveTransaction
+      description: ''
+      parameters:
+      - name: identifier
+        in: path
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+          description: ''
+      tags:
+      - deposits
+  /notifications/:
+    get:
+      operationId: listNotifications
+      description: ''
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - count
+                - results
+                properties:
+                  count:
+                    type: integer
+                    example: 123
+                  next:
+                    type: string
+                    nullable: true
+                    format: uri
+                    example: http://api.example.org/accounts/?page=4
+                  previous:
+                    type: string
+                    nullable: true
+                    format: uri
+                    example: http://api.example.org/accounts/?page=2
+                  results:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Notification'
+          description: ''
+      tags:
+      - notifications
+  /notifications/{id}/:
+    get:
+      operationId: retrieveNotification
+      description: ''
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: A unique integer value identifying this notification.
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
+          description: ''
+      tags:
+      - notifications
+  /transactions/:
+    get:
+      operationId: listTransactions
+      description: ''
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - count
+                - results
+                properties:
+                  count:
+                    type: integer
+                    example: 123
+                  next:
+                    type: string
+                    nullable: true
+                    format: uri
+                    example: http://api.example.org/accounts/?page=4
+                  previous:
+                    type: string
+                    nullable: true
+                    format: uri
+                    example: http://api.example.org/accounts/?page=2
+                  results:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Transaction'
+          description: ''
+      tags:
+      - transactions
+  /transactions/{identifier}/:
+    get:
+      operationId: retrieveTransaction
+      description: ''
+      parameters:
+      - name: identifier
+        in: path
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+          description: ''
+      tags:
+      - transactions
+  /transfers/:
+    get:
+      operationId: listTransfers
+      description: ''
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - count
+                - results
+                properties:
+                  count:
+                    type: integer
+                    example: 123
+                  next:
+                    type: string
+                    nullable: true
+                    format: uri
+                    example: http://api.example.org/accounts/?page=4
+                  previous:
+                    type: string
+                    nullable: true
+                    format: uri
+                    example: http://api.example.org/accounts/?page=2
+                  results:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Transfer'
+          description: ''
+      tags:
+      - transfers
+  /transfers/{identifier}/:
+    get:
+      operationId: retrieveTransfer
+      description: ''
+      parameters:
+      - name: identifier
+        in: path
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transfer'
+          description: ''
+      tags:
+      - transfers
+  /auth/token/verify/:
+    post:
+      operationId: createTokenVerify
+      description: 'Takes a token and indicates if it is valid.  This view provides
+        no
+
+        information about a token''s fitness for a particular use.'
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenVerify'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenVerify'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenVerify'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenVerify'
+          description: ''
+      tags:
+      - auth
+  /auth/register/:
+    post:
+      operationId: createUser
+      description: ''
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/User'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+      tags:
+      - auth
+  /auth/login/:
+    post:
+      operationId: createTokenObtainPair
+      description: ''
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenObtainPair'
+          description: ''
+      tags:
+      - auth
+  /auth/token/refresh/:
+    post:
+      operationId: createTokenRefresh
+      description: ''
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+      tags:
+      - auth
+  /accounts/create/:
+    post:
+      operationId: createAccount
+      description: ''
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccountCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AccountCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AccountCreate'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountCreate'
+          description: ''
+      tags:
+      - accounts
+  /debit-cards/payment/:
+    post:
+      operationId: createTransaction
+      description: ''
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DebitCardTransaction'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DebitCardTransaction'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DebitCardTransaction'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DebitCardTransaction'
+          description: ''
+      tags:
+      - debit-cards
+  /deposits/create/:
+    post:
+      operationId: createTransaction
+      description: ''
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Deposit'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Deposit'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Deposit'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Deposit'
+          description: ''
+      tags:
+      - deposits
+  /transfers/create/:
+    post:
+      operationId: createTransaction
+      description: ''
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Transfer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Transfer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Transfer'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transfer'
+          description: ''
+      tags:
+      - transfers
+  /auth/update/:
+    put:
+      operationId: updateUser
+      description: ''
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/User'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+      tags:
+      - auth
+    patch:
+      operationId: partialUpdateUser
+      description: ''
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/User'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+      tags:
+      - auth
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+          pattern: ^[\w.@+-]+\z
+          maxLength: 150
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        password:
+          type: string
+          writeOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        address:
+          type: string
+          nullable: true
+          maxLength: 255
+        city:
+          type: string
+          nullable: true
+          maxLength: 100
+        state:
+          type: string
+          nullable: true
+          maxLength: 100
+        country:
+          type: string
+          nullable: true
+          maxLength: 50
+        date_of_birth:
+          type: string
+          format: date-time
+          nullable: true
+        profile_picture:
+          type: string
+          format: binary
+          default: default.png
+        phone_number:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          nullable: true
+        ip_address:
+          type: string
+          readOnly: true
+          nullable: true
+        date_joined:
+          type: string
+          format: date-time
+      required:
+      - username
+      - password
+      - email
+    Account:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: object
+          properties:
+            id:
+              type: integer
+              readOnly: true
+            username:
+              type: string
+              description: Required. 150 characters or fewer. Letters, digits and
+                @/./+/-/_ only.
+              pattern: ^[\w.@+-]+\z
+              maxLength: 150
+            first_name:
+              type: string
+              maxLength: 150
+            last_name:
+              type: string
+              maxLength: 150
+            password:
+              type: string
+              writeOnly: true
+            email:
+              type: string
+              format: email
+              maxLength: 254
+            address:
+              type: string
+              nullable: true
+              maxLength: 255
+            city:
+              type: string
+              nullable: true
+              maxLength: 100
+            state:
+              type: string
+              nullable: true
+              maxLength: 100
+            country:
+              type: string
+              nullable: true
+              maxLength: 50
+            date_of_birth:
+              type: string
+              format: date-time
+              nullable: true
+            profile_picture:
+              type: string
+              format: binary
+              default: default.png
+            phone_number:
+              type: integer
+              maximum: 9223372036854775807
+              minimum: -9223372036854775808
+              format: int64
+              nullable: true
+            ip_address:
+              type: string
+              readOnly: true
+              nullable: true
+            date_joined:
+              type: string
+              format: date-time
+          required:
+          - username
+          - password
+          - email
+          readOnly: true
+        name:
+          type: string
+          maxLength: 50
+        account_type:
+          enum:
+          - SAVINGS
+          - CURRENT
+          type: string
+        balance:
+          type: string
+          format: decimal
+          multipleOf: 0.01
+          maximum: 10000000000000
+          minimum: -10000000000000
+        number:
+          type: string
+          readOnly: true
+        currency:
+          enum:
+          - USD
+          - EUR
+          - GBP
+          - NGN
+          - JPY
+          type: string
+        created_date:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - name
+    DebitCard:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        account:
+          type: object
+          properties:
+            id:
+              type: integer
+              readOnly: true
+            user:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  readOnly: true
+                username:
+                  type: string
+                  description: Required. 150 characters or fewer. Letters, digits
+                    and @/./+/-/_ only.
+                  pattern: ^[\w.@+-]+\z
+                  maxLength: 150
+                first_name:
+                  type: string
+                  maxLength: 150
+                last_name:
+                  type: string
+                  maxLength: 150
+                password:
+                  type: string
+                  writeOnly: true
+                email:
+                  type: string
+                  format: email
+                  maxLength: 254
+                address:
+                  type: string
+                  nullable: true
+                  maxLength: 255
+                city:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                state:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                country:
+                  type: string
+                  nullable: true
+                  maxLength: 50
+                date_of_birth:
+                  type: string
+                  format: date-time
+                  nullable: true
+                profile_picture:
+                  type: string
+                  format: binary
+                  default: default.png
+                phone_number:
+                  type: integer
+                  maximum: 9223372036854775807
+                  minimum: -9223372036854775808
+                  format: int64
+                  nullable: true
+                ip_address:
+                  type: string
+                  readOnly: true
+                  nullable: true
+                date_joined:
+                  type: string
+                  format: date-time
+              required:
+              - username
+              - password
+              - email
+              readOnly: true
+            name:
+              type: string
+              maxLength: 50
+            account_type:
+              enum:
+              - SAVINGS
+              - CURRENT
+              type: string
+            balance:
+              type: string
+              format: decimal
+              multipleOf: 0.01
+              maximum: 10000000000000
+              minimum: -10000000000000
+            number:
+              type: string
+              readOnly: true
+            currency:
+              enum:
+              - USD
+              - EUR
+              - GBP
+              - NGN
+              - JPY
+              type: string
+            created_date:
+              type: string
+              format: date-time
+              readOnly: true
+          required:
+          - name
+        card_number:
+          type: string
+          readOnly: true
+        cvv:
+          type: string
+          readOnly: true
+        expiration_date:
+          type: string
+          readOnly: true
+        created_date:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - account
+    Notification:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: object
+          properties:
+            id:
+              type: integer
+              readOnly: true
+            username:
+              type: string
+              description: Required. 150 characters or fewer. Letters, digits and
+                @/./+/-/_ only.
+              pattern: ^[\w.@+-]+\z
+              maxLength: 150
+            first_name:
+              type: string
+              maxLength: 150
+            last_name:
+              type: string
+              maxLength: 150
+            password:
+              type: string
+              writeOnly: true
+            email:
+              type: string
+              format: email
+              maxLength: 254
+            address:
+              type: string
+              nullable: true
+              maxLength: 255
+            city:
+              type: string
+              nullable: true
+              maxLength: 100
+            state:
+              type: string
+              nullable: true
+              maxLength: 100
+            country:
+              type: string
+              nullable: true
+              maxLength: 50
+            date_of_birth:
+              type: string
+              format: date-time
+              nullable: true
+            profile_picture:
+              type: string
+              format: binary
+              default: default.png
+            phone_number:
+              type: integer
+              maximum: 9223372036854775807
+              minimum: -9223372036854775808
+              format: int64
+              nullable: true
+            ip_address:
+              type: string
+              readOnly: true
+              nullable: true
+            date_joined:
+              type: string
+              format: date-time
+          required:
+          - username
+          - password
+          - email
+          readOnly: true
+        notification_type:
+          enum:
+          - USER_NOTIFICATION
+          - TRANSACTION_NOTIFICATION
+          - ACCOUNT_NOTIFICATION
+          - SECURITY_NOTIFICATION
+          type: string
+          readOnly: true
+        content:
+          type: string
+          readOnly: true
+        status:
+          enum:
+          - READ
+          - UNREAD
+          type: string
+        created_date:
+          type: string
+          format: date-time
+          readOnly: true
+    Transaction:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        account:
+          type: object
+          properties:
+            id:
+              type: integer
+              readOnly: true
+            user:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  readOnly: true
+                username:
+                  type: string
+                  description: Required. 150 characters or fewer. Letters, digits
+                    and @/./+/-/_ only.
+                  pattern: ^[\w.@+-]+\z
+                  maxLength: 150
+                first_name:
+                  type: string
+                  maxLength: 150
+                last_name:
+                  type: string
+                  maxLength: 150
+                password:
+                  type: string
+                  writeOnly: true
+                email:
+                  type: string
+                  format: email
+                  maxLength: 254
+                address:
+                  type: string
+                  nullable: true
+                  maxLength: 255
+                city:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                state:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                country:
+                  type: string
+                  nullable: true
+                  maxLength: 50
+                date_of_birth:
+                  type: string
+                  format: date-time
+                  nullable: true
+                profile_picture:
+                  type: string
+                  format: binary
+                  default: default.png
+                phone_number:
+                  type: integer
+                  maximum: 9223372036854775807
+                  minimum: -9223372036854775808
+                  format: int64
+                  nullable: true
+                ip_address:
+                  type: string
+                  readOnly: true
+                  nullable: true
+                date_joined:
+                  type: string
+                  format: date-time
+              required:
+              - username
+              - password
+              - email
+              readOnly: true
+            name:
+              type: string
+              maxLength: 50
+            account_type:
+              enum:
+              - SAVINGS
+              - CURRENT
+              type: string
+            balance:
+              type: string
+              format: decimal
+              multipleOf: 0.01
+              maximum: 10000000000000
+              minimum: -10000000000000
+            number:
+              type: string
+              readOnly: true
+            currency:
+              enum:
+              - USD
+              - EUR
+              - GBP
+              - NGN
+              - JPY
+              type: string
+            created_date:
+              type: string
+              format: date-time
+              readOnly: true
+          required:
+          - name
+        payer:
+          type: object
+          properties:
+            id:
+              type: integer
+              readOnly: true
+            user:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  readOnly: true
+                username:
+                  type: string
+                  description: Required. 150 characters or fewer. Letters, digits
+                    and @/./+/-/_ only.
+                  pattern: ^[\w.@+-]+\z
+                  maxLength: 150
+                first_name:
+                  type: string
+                  maxLength: 150
+                last_name:
+                  type: string
+                  maxLength: 150
+                password:
+                  type: string
+                  writeOnly: true
+                email:
+                  type: string
+                  format: email
+                  maxLength: 254
+                address:
+                  type: string
+                  nullable: true
+                  maxLength: 255
+                city:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                state:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                country:
+                  type: string
+                  nullable: true
+                  maxLength: 50
+                date_of_birth:
+                  type: string
+                  format: date-time
+                  nullable: true
+                profile_picture:
+                  type: string
+                  format: binary
+                  default: default.png
+                phone_number:
+                  type: integer
+                  maximum: 9223372036854775807
+                  minimum: -9223372036854775808
+                  format: int64
+                  nullable: true
+                ip_address:
+                  type: string
+                  readOnly: true
+                  nullable: true
+                date_joined:
+                  type: string
+                  format: date-time
+              required:
+              - username
+              - password
+              - email
+              readOnly: true
+            name:
+              type: string
+              maxLength: 50
+            account_type:
+              enum:
+              - SAVINGS
+              - CURRENT
+              type: string
+            balance:
+              type: string
+              format: decimal
+              multipleOf: 0.01
+              maximum: 10000000000000
+              minimum: -10000000000000
+            number:
+              type: string
+              readOnly: true
+            currency:
+              enum:
+              - USD
+              - EUR
+              - GBP
+              - NGN
+              - JPY
+              type: string
+            created_date:
+              type: string
+              format: date-time
+              readOnly: true
+          required:
+          - name
+        payee:
+          type: object
+          properties:
+            id:
+              type: integer
+              readOnly: true
+            user:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  readOnly: true
+                username:
+                  type: string
+                  description: Required. 150 characters or fewer. Letters, digits
+                    and @/./+/-/_ only.
+                  pattern: ^[\w.@+-]+\z
+                  maxLength: 150
+                first_name:
+                  type: string
+                  maxLength: 150
+                last_name:
+                  type: string
+                  maxLength: 150
+                password:
+                  type: string
+                  writeOnly: true
+                email:
+                  type: string
+                  format: email
+                  maxLength: 254
+                address:
+                  type: string
+                  nullable: true
+                  maxLength: 255
+                city:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                state:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                country:
+                  type: string
+                  nullable: true
+                  maxLength: 50
+                date_of_birth:
+                  type: string
+                  format: date-time
+                  nullable: true
+                profile_picture:
+                  type: string
+                  format: binary
+                  default: default.png
+                phone_number:
+                  type: integer
+                  maximum: 9223372036854775807
+                  minimum: -9223372036854775808
+                  format: int64
+                  nullable: true
+                ip_address:
+                  type: string
+                  readOnly: true
+                  nullable: true
+                date_joined:
+                  type: string
+                  format: date-time
+              required:
+              - username
+              - password
+              - email
+              readOnly: true
+            name:
+              type: string
+              maxLength: 50
+            account_type:
+              enum:
+              - SAVINGS
+              - CURRENT
+              type: string
+            balance:
+              type: string
+              format: decimal
+              multipleOf: 0.01
+              maximum: 10000000000000
+              minimum: -10000000000000
+            number:
+              type: string
+              readOnly: true
+            currency:
+              enum:
+              - USD
+              - EUR
+              - GBP
+              - NGN
+              - JPY
+              type: string
+            created_date:
+              type: string
+              format: date-time
+              readOnly: true
+          required:
+          - name
+        transaction_type:
+          enum:
+          - DEPOSIT
+          - TRANSFER
+          - DEBIT_CARD
+          type: string
+        amount_sent:
+          type: string
+          format: decimal
+          multipleOf: 0.01
+          maximum: 10000000000000
+          minimum: -10000000000000
+        amount_received:
+          type: string
+          format: decimal
+          multipleOf: 0.01
+          maximum: 10000000000000
+          minimum: -10000000000000
+        currency_sent:
+          enum:
+          - USD
+          - EUR
+          - GBP
+          - NGN
+          - JPY
+          type: string
+        currency_received:
+          enum:
+          - USD
+          - EUR
+          - GBP
+          - NGN
+          - JPY
+          type: string
+        rate:
+          type: string
+          format: decimal
+          multipleOf: 1.0e-06
+          maximum: 1000000000
+          minimum: -1000000000
+        identifier:
+          type: string
+          format: uuid
+          readOnly: true
+        description:
+          type: string
+        date:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - account
+      - payer
+      - payee
+      - amount_sent
+      - amount_received
+      - currency_sent
+      - currency_received
+    Transfer:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        account:
+          type: object
+          properties:
+            id:
+              type: integer
+              readOnly: true
+            user:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  readOnly: true
+                username:
+                  type: string
+                  description: Required. 150 characters or fewer. Letters, digits
+                    and @/./+/-/_ only.
+                  pattern: ^[\w.@+-]+\z
+                  maxLength: 150
+                first_name:
+                  type: string
+                  maxLength: 150
+                last_name:
+                  type: string
+                  maxLength: 150
+                password:
+                  type: string
+                  writeOnly: true
+                email:
+                  type: string
+                  format: email
+                  maxLength: 254
+                address:
+                  type: string
+                  nullable: true
+                  maxLength: 255
+                city:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                state:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                country:
+                  type: string
+                  nullable: true
+                  maxLength: 50
+                date_of_birth:
+                  type: string
+                  format: date-time
+                  nullable: true
+                profile_picture:
+                  type: string
+                  format: binary
+                  default: default.png
+                phone_number:
+                  type: integer
+                  maximum: 9223372036854775807
+                  minimum: -9223372036854775808
+                  format: int64
+                  nullable: true
+                ip_address:
+                  type: string
+                  readOnly: true
+                  nullable: true
+                date_joined:
+                  type: string
+                  format: date-time
+              required:
+              - username
+              - password
+              - email
+              readOnly: true
+            name:
+              type: string
+              maxLength: 50
+            account_type:
+              enum:
+              - SAVINGS
+              - CURRENT
+              type: string
+            balance:
+              type: string
+              format: decimal
+              multipleOf: 0.01
+              maximum: 10000000000000
+              minimum: -10000000000000
+            number:
+              type: string
+              readOnly: true
+            currency:
+              enum:
+              - USD
+              - EUR
+              - GBP
+              - NGN
+              - JPY
+              type: string
+            created_date:
+              type: string
+              format: date-time
+              readOnly: true
+          required:
+          - name
+          readOnly: true
+        payer:
+          type: object
+          properties:
+            id:
+              type: integer
+              readOnly: true
+            user:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  readOnly: true
+                username:
+                  type: string
+                  description: Required. 150 characters or fewer. Letters, digits
+                    and @/./+/-/_ only.
+                  pattern: ^[\w.@+-]+\z
+                  maxLength: 150
+                first_name:
+                  type: string
+                  maxLength: 150
+                last_name:
+                  type: string
+                  maxLength: 150
+                password:
+                  type: string
+                  writeOnly: true
+                email:
+                  type: string
+                  format: email
+                  maxLength: 254
+                address:
+                  type: string
+                  nullable: true
+                  maxLength: 255
+                city:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                state:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                country:
+                  type: string
+                  nullable: true
+                  maxLength: 50
+                date_of_birth:
+                  type: string
+                  format: date-time
+                  nullable: true
+                profile_picture:
+                  type: string
+                  format: binary
+                  default: default.png
+                phone_number:
+                  type: integer
+                  maximum: 9223372036854775807
+                  minimum: -9223372036854775808
+                  format: int64
+                  nullable: true
+                ip_address:
+                  type: string
+                  readOnly: true
+                  nullable: true
+                date_joined:
+                  type: string
+                  format: date-time
+              required:
+              - username
+              - password
+              - email
+              readOnly: true
+            name:
+              type: string
+              maxLength: 50
+            account_type:
+              enum:
+              - SAVINGS
+              - CURRENT
+              type: string
+            balance:
+              type: string
+              format: decimal
+              multipleOf: 0.01
+              maximum: 10000000000000
+              minimum: -10000000000000
+            number:
+              type: string
+              readOnly: true
+            currency:
+              enum:
+              - USD
+              - EUR
+              - GBP
+              - NGN
+              - JPY
+              type: string
+            created_date:
+              type: string
+              format: date-time
+              readOnly: true
+          required:
+          - name
+          readOnly: true
+        payee:
+          type: object
+          properties:
+            id:
+              type: integer
+              readOnly: true
+            user:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  readOnly: true
+                username:
+                  type: string
+                  description: Required. 150 characters or fewer. Letters, digits
+                    and @/./+/-/_ only.
+                  pattern: ^[\w.@+-]+\z
+                  maxLength: 150
+                first_name:
+                  type: string
+                  maxLength: 150
+                last_name:
+                  type: string
+                  maxLength: 150
+                password:
+                  type: string
+                  writeOnly: true
+                email:
+                  type: string
+                  format: email
+                  maxLength: 254
+                address:
+                  type: string
+                  nullable: true
+                  maxLength: 255
+                city:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                state:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                country:
+                  type: string
+                  nullable: true
+                  maxLength: 50
+                date_of_birth:
+                  type: string
+                  format: date-time
+                  nullable: true
+                profile_picture:
+                  type: string
+                  format: binary
+                  default: default.png
+                phone_number:
+                  type: integer
+                  maximum: 9223372036854775807
+                  minimum: -9223372036854775808
+                  format: int64
+                  nullable: true
+                ip_address:
+                  type: string
+                  readOnly: true
+                  nullable: true
+                date_joined:
+                  type: string
+                  format: date-time
+              required:
+              - username
+              - password
+              - email
+              readOnly: true
+            name:
+              type: string
+              maxLength: 50
+            account_type:
+              enum:
+              - SAVINGS
+              - CURRENT
+              type: string
+            balance:
+              type: string
+              format: decimal
+              multipleOf: 0.01
+              maximum: 10000000000000
+              minimum: -10000000000000
+            number:
+              type: string
+              readOnly: true
+            currency:
+              enum:
+              - USD
+              - EUR
+              - GBP
+              - NGN
+              - JPY
+              type: string
+            created_date:
+              type: string
+              format: date-time
+              readOnly: true
+          required:
+          - name
+          readOnly: true
+        amount:
+          type: integer
+          writeOnly: true
+        amount_sent:
+          type: string
+          format: decimal
+          multipleOf: 0.01
+          maximum: 10000000000000
+          minimum: -10000000000000
+          readOnly: true
+        amount_received:
+          type: string
+          format: decimal
+          multipleOf: 0.01
+          maximum: 10000000000000
+          minimum: -10000000000000
+          readOnly: true
+        currency_sent:
+          type: string
+          readOnly: true
+        currency_received:
+          type: string
+          readOnly: true
+        rate:
+          type: string
+          format: decimal
+          multipleOf: 1.0e-06
+          maximum: 1000000000
+          minimum: -1000000000
+          readOnly: true
+        payer_account_number:
+          type: string
+          writeOnly: true
+        payee_account_number:
+          type: string
+          writeOnly: true
+        description:
+          type: string
+        transaction_type:
+          enum:
+          - DEPOSIT
+          - TRANSFER
+          - DEBIT_CARD
+          type: string
+          readOnly: true
+          default: TRANSFER
+        identifier:
+          type: string
+          format: uuid
+          readOnly: true
+        date:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - amount
+      - payer_account_number
+      - payee_account_number
+    TokenVerify:
+      type: object
+      properties:
+        token:
+          type: string
+          writeOnly: true
+      required:
+      - token
+    TokenObtainPair:
+      type: object
+      properties:
+        username:
+          type: string
+          writeOnly: true
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - username
+      - password
+    TokenRefresh:
+      type: object
+      properties:
+        refresh:
+          type: string
+        access:
+          type: string
+          readOnly: true
+      required:
+      - refresh
+    AccountCreate:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: object
+          properties:
+            id:
+              type: integer
+              readOnly: true
+            username:
+              type: string
+              description: Required. 150 characters or fewer. Letters, digits and
+                @/./+/-/_ only.
+              pattern: ^[\w.@+-]+\z
+              maxLength: 150
+            first_name:
+              type: string
+              maxLength: 150
+            last_name:
+              type: string
+              maxLength: 150
+            password:
+              type: string
+              writeOnly: true
+            email:
+              type: string
+              format: email
+              maxLength: 254
+            address:
+              type: string
+              nullable: true
+              maxLength: 255
+            city:
+              type: string
+              nullable: true
+              maxLength: 100
+            state:
+              type: string
+              nullable: true
+              maxLength: 100
+            country:
+              type: string
+              nullable: true
+              maxLength: 50
+            date_of_birth:
+              type: string
+              format: date-time
+              nullable: true
+            profile_picture:
+              type: string
+              format: binary
+              default: default.png
+            phone_number:
+              type: integer
+              maximum: 9223372036854775807
+              minimum: -9223372036854775808
+              format: int64
+              nullable: true
+            ip_address:
+              type: string
+              readOnly: true
+              nullable: true
+            date_joined:
+              type: string
+              format: date-time
+          required:
+          - username
+          - password
+          - email
+          readOnly: true
+        name:
+          type: string
+          maxLength: 50
+        account_type:
+          enum:
+          - SAVINGS
+          - CURRENT
+          type: string
+        balance:
+          type: string
+          format: decimal
+          multipleOf: 0.01
+          maximum: 10000000000000
+          minimum: -10000000000000
+        number:
+          type: string
+          readOnly: true
+        currency:
+          enum:
+          - USD
+          - EUR
+          - GBP
+          - NGN
+          - JPY
+          type: string
+        created_date:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - name
+    DebitCardTransaction:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        account:
+          type: object
+          properties:
+            id:
+              type: integer
+              readOnly: true
+            user:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  readOnly: true
+                username:
+                  type: string
+                  description: Required. 150 characters or fewer. Letters, digits
+                    and @/./+/-/_ only.
+                  pattern: ^[\w.@+-]+\z
+                  maxLength: 150
+                first_name:
+                  type: string
+                  maxLength: 150
+                last_name:
+                  type: string
+                  maxLength: 150
+                password:
+                  type: string
+                  writeOnly: true
+                email:
+                  type: string
+                  format: email
+                  maxLength: 254
+                address:
+                  type: string
+                  nullable: true
+                  maxLength: 255
+                city:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                state:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                country:
+                  type: string
+                  nullable: true
+                  maxLength: 50
+                date_of_birth:
+                  type: string
+                  format: date-time
+                  nullable: true
+                profile_picture:
+                  type: string
+                  format: binary
+                  default: default.png
+                phone_number:
+                  type: integer
+                  maximum: 9223372036854775807
+                  minimum: -9223372036854775808
+                  format: int64
+                  nullable: true
+                ip_address:
+                  type: string
+                  readOnly: true
+                  nullable: true
+                date_joined:
+                  type: string
+                  format: date-time
+              required:
+              - username
+              - password
+              - email
+              readOnly: true
+            name:
+              type: string
+              maxLength: 50
+            account_type:
+              enum:
+              - SAVINGS
+              - CURRENT
+              type: string
+            balance:
+              type: string
+              format: decimal
+              multipleOf: 0.01
+              maximum: 10000000000000
+              minimum: -10000000000000
+            number:
+              type: string
+              readOnly: true
+            currency:
+              enum:
+              - USD
+              - EUR
+              - GBP
+              - NGN
+              - JPY
+              type: string
+            created_date:
+              type: string
+              format: date-time
+              readOnly: true
+          required:
+          - name
+          readOnly: true
+        payer:
+          type: object
+          properties:
+            id:
+              type: integer
+              readOnly: true
+            user:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  readOnly: true
+                username:
+                  type: string
+                  description: Required. 150 characters or fewer. Letters, digits
+                    and @/./+/-/_ only.
+                  pattern: ^[\w.@+-]+\z
+                  maxLength: 150
+                first_name:
+                  type: string
+                  maxLength: 150
+                last_name:
+                  type: string
+                  maxLength: 150
+                password:
+                  type: string
+                  writeOnly: true
+                email:
+                  type: string
+                  format: email
+                  maxLength: 254
+                address:
+                  type: string
+                  nullable: true
+                  maxLength: 255
+                city:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                state:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                country:
+                  type: string
+                  nullable: true
+                  maxLength: 50
+                date_of_birth:
+                  type: string
+                  format: date-time
+                  nullable: true
+                profile_picture:
+                  type: string
+                  format: binary
+                  default: default.png
+                phone_number:
+                  type: integer
+                  maximum: 9223372036854775807
+                  minimum: -9223372036854775808
+                  format: int64
+                  nullable: true
+                ip_address:
+                  type: string
+                  readOnly: true
+                  nullable: true
+                date_joined:
+                  type: string
+                  format: date-time
+              required:
+              - username
+              - password
+              - email
+              readOnly: true
+            name:
+              type: string
+              maxLength: 50
+            account_type:
+              enum:
+              - SAVINGS
+              - CURRENT
+              type: string
+            balance:
+              type: string
+              format: decimal
+              multipleOf: 0.01
+              maximum: 10000000000000
+              minimum: -10000000000000
+            number:
+              type: string
+              readOnly: true
+            currency:
+              enum:
+              - USD
+              - EUR
+              - GBP
+              - NGN
+              - JPY
+              type: string
+            created_date:
+              type: string
+              format: date-time
+              readOnly: true
+          required:
+          - name
+          readOnly: true
+        payee:
+          type: object
+          properties:
+            id:
+              type: integer
+              readOnly: true
+            user:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  readOnly: true
+                username:
+                  type: string
+                  description: Required. 150 characters or fewer. Letters, digits
+                    and @/./+/-/_ only.
+                  pattern: ^[\w.@+-]+\z
+                  maxLength: 150
+                first_name:
+                  type: string
+                  maxLength: 150
+                last_name:
+                  type: string
+                  maxLength: 150
+                password:
+                  type: string
+                  writeOnly: true
+                email:
+                  type: string
+                  format: email
+                  maxLength: 254
+                address:
+                  type: string
+                  nullable: true
+                  maxLength: 255
+                city:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                state:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                country:
+                  type: string
+                  nullable: true
+                  maxLength: 50
+                date_of_birth:
+                  type: string
+                  format: date-time
+                  nullable: true
+                profile_picture:
+                  type: string
+                  format: binary
+                  default: default.png
+                phone_number:
+                  type: integer
+                  maximum: 9223372036854775807
+                  minimum: -9223372036854775808
+                  format: int64
+                  nullable: true
+                ip_address:
+                  type: string
+                  readOnly: true
+                  nullable: true
+                date_joined:
+                  type: string
+                  format: date-time
+              required:
+              - username
+              - password
+              - email
+              readOnly: true
+            name:
+              type: string
+              maxLength: 50
+            account_type:
+              enum:
+              - SAVINGS
+              - CURRENT
+              type: string
+            balance:
+              type: string
+              format: decimal
+              multipleOf: 0.01
+              maximum: 10000000000000
+              minimum: -10000000000000
+            number:
+              type: string
+              readOnly: true
+            currency:
+              enum:
+              - USD
+              - EUR
+              - GBP
+              - NGN
+              - JPY
+              type: string
+            created_date:
+              type: string
+              format: date-time
+              readOnly: true
+          required:
+          - name
+          readOnly: true
+        amount:
+          type: integer
+          writeOnly: true
+        amount_sent:
+          type: string
+          format: decimal
+          multipleOf: 0.01
+          maximum: 10000000000000
+          minimum: -10000000000000
+          readOnly: true
+        amount_received:
+          type: string
+          format: decimal
+          multipleOf: 0.01
+          maximum: 10000000000000
+          minimum: -10000000000000
+          readOnly: true
+        currency_sent:
+          type: string
+          readOnly: true
+        currency_received:
+          type: string
+          readOnly: true
+        payee_account_number:
+          type: string
+          writeOnly: true
+        card_number:
+          type: string
+          writeOnly: true
+        cvv:
+          type: string
+          writeOnly: true
+          maxLength: 4
+        expiration_date:
+          type: string
+          writeOnly: true
+        rate:
+          type: string
+          format: decimal
+          multipleOf: 1.0e-06
+          maximum: 1000000000
+          minimum: -1000000000
+          readOnly: true
+        transaction_type:
+          enum:
+          - DEPOSIT
+          - TRANSFER
+          - DEBIT_CARD
+          type: string
+          readOnly: true
+          default: DEBIT_CARD
+        description:
+          type: string
+        identifier:
+          type: string
+          format: uuid
+          readOnly: true
+        date:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - amount
+      - payee_account_number
+      - card_number
+      - cvv
+      - expiration_date
+    Deposit:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        account:
+          type: object
+          properties:
+            id:
+              type: integer
+              readOnly: true
+            user:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  readOnly: true
+                username:
+                  type: string
+                  description: Required. 150 characters or fewer. Letters, digits
+                    and @/./+/-/_ only.
+                  pattern: ^[\w.@+-]+\z
+                  maxLength: 150
+                first_name:
+                  type: string
+                  maxLength: 150
+                last_name:
+                  type: string
+                  maxLength: 150
+                password:
+                  type: string
+                  writeOnly: true
+                email:
+                  type: string
+                  format: email
+                  maxLength: 254
+                address:
+                  type: string
+                  nullable: true
+                  maxLength: 255
+                city:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                state:
+                  type: string
+                  nullable: true
+                  maxLength: 100
+                country:
+                  type: string
+                  nullable: true
+                  maxLength: 50
+                date_of_birth:
+                  type: string
+                  format: date-time
+                  nullable: true
+                profile_picture:
+                  type: string
+                  format: binary
+                  default: default.png
+                phone_number:
+                  type: integer
+                  maximum: 9223372036854775807
+                  minimum: -9223372036854775808
+                  format: int64
+                  nullable: true
+                ip_address:
+                  type: string
+                  readOnly: true
+                  nullable: true
+                date_joined:
+                  type: string
+                  format: date-time
+              required:
+              - username
+              - password
+              - email
+              readOnly: true
+            name:
+              type: string
+              maxLength: 50
+            account_type:
+              enum:
+              - SAVINGS
+              - CURRENT
+              type: string
+            balance:
+              type: string
+              format: decimal
+              multipleOf: 0.01
+              maximum: 10000000000000
+              minimum: -10000000000000
+            number:
+              type: string
+              readOnly: true
+            currency:
+              enum:
+              - USD
+              - EUR
+              - GBP
+              - NGN
+              - JPY
+              type: string
+            created_date:
+              type: string
+              format: date-time
+              readOnly: true
+          required:
+          - name
+          readOnly: true
+        amount:
+          type: integer
+          writeOnly: true
+        amount_received:
+          type: string
+          format: decimal
+          multipleOf: 0.01
+          maximum: 10000000000000
+          minimum: -10000000000000
+          readOnly: true
+        account_number:
+          type: string
+          writeOnly: true
+        transaction_type:
+          enum:
+          - DEPOSIT
+          - TRANSFER
+          - DEBIT_CARD
+          type: string
+          readOnly: true
+          default: DEPOSIT
+        description:
+          type: string
+        identifier:
+          type: string
+          format: uuid
+          readOnly: true
+        date:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - amount
+      - account_number

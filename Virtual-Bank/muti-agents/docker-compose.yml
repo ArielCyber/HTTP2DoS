@@ -1,0 +1,106 @@
+version: "3.9"
+
+services:
+  # LangGraph server that exposes the bank multi-agent graph
+  langgraph-server:
+    build: .
+    working_dir: /app
+    command: ["sh", "-c", "langgraph dev --host 0.0.0.0 --port 2024"]
+    volumes:
+      - .:/app
+    env_file:
+      - ../.env
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - DB_HOST=db
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_PORT=${DB_PORT}
+      - SIM_NET_PREFIX=${SIM_NET_PREFIX}
+      - SIM_NET_START=${SIM_NET_START}
+      - SIM_NET_SIZE=${SIM_NET_SIZE}
+    networks:
+      - sim_net
+    ports:
+      - "2024:2024"
+
+  # Envoy proxy for multi-IP binding
+  envoy:
+    build:
+      context: .
+      dockerfile: Dockerfile.envoy
+    user: root
+    privileged: true               # enables ip addr add in Docker Desktop/WSL2
+    volumes:
+      - ./envoy.yaml:/etc/envoy/envoy.yaml:ro
+    env_file:
+      - ../.env
+    environment:
+      - SIM_NET_PREFIX=${SIM_NET_PREFIX}
+      - SIM_NET_START=${SIM_NET_START}
+      - SIM_NET_SIZE=${SIM_NET_SIZE}
+    networks:
+      sim_net:
+        ipv4_address: 172.21.0.100
+    ports:
+      - "8080:8080"
+    command: >
+      sh -c "
+        echo 'Adding persona IPs to Envoy container...' &&
+        END_IP=$$(($$SIM_NET_START + $$SIM_NET_SIZE - 1)) &&
+        echo \"IP Range: $${SIM_NET_PREFIX}$$SIM_NET_START - $${SIM_NET_PREFIX}$$END_IP\" &&
+        for i in $$(seq $$SIM_NET_START $$END_IP); do
+          ip addr add $${SIM_NET_PREFIX}$$i/24 dev eth0 2>/dev/null || echo \"IP $${SIM_NET_PREFIX}$$i already exists\";
+        done &&
+        echo 'IPs added successfully. Starting Envoy...' &&
+        /usr/local/bin/envoy -c /etc/envoy/envoy.yaml
+      "
+
+
+
+  # Persona runner that drives traffic toward the Bank API through Envoy
+  persona-runner:
+    build: .
+    working_dir: /app
+    # Run as root to add IP addresses
+    user: root
+    # Grant privileges for network interface manipulation
+    privileged: true
+    command: >
+      sh -c "
+        echo 'Adding persona IPs to persona-runner container...' &&
+        END_IP=$$(($$SIM_NET_START + $$SIM_NET_SIZE - 1)) &&
+        echo \"IP Range: $${SIM_NET_PREFIX}$$SIM_NET_START - $${SIM_NET_PREFIX}$$END_IP\" &&
+        for i in $$(seq $$SIM_NET_START $$END_IP); do
+          ip addr add $${SIM_NET_PREFIX}$$i/24 dev eth0 2>/dev/null || echo \"IP $${SIM_NET_PREFIX}$$i already exists\";
+        done &&
+        echo 'IPs added successfully. Checking what IPs are available:' &&
+        ip addr show eth0 | grep inet &&
+        echo 'Starting persona runner...' &&
+        python main.py
+      "
+    volumes:
+      - .:/app
+    depends_on:
+      - langgraph-server
+      - envoy
+    env_file:
+      - ../.env
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - VIRTUAL_BANK_API_URL=https://api-proxy:443
+      - DB_HOST=db
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_PORT=${DB_PORT}
+      - SIM_NET_PREFIX=${SIM_NET_PREFIX}
+      - SIM_NET_START=${SIM_NET_START}
+      - SIM_NET_SIZE=${SIM_NET_SIZE}
+    networks:
+      - sim_net
+
+networks:
+  sim_net:
+    external: true

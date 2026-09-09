@@ -1,0 +1,28 @@
+{% extends "users/base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+{% block content %}
+    <div class="content-section my-2">
+        <div class="my-3 center">
+            <img src="{% static 'home/images/virtualbanklogo.png' %}" alt="" srcset="" class="logo">
+        </div>
+        <form id="signin-form" method="POST" action="{% url 'users:login' %}" class="border border-primary px-5 py-2 shadow p-3 mb-5 bg-body-tertiary rounded m-auto" style="width: 90%;">
+            {% csrf_token %}
+            <fieldset class="form-group">
+                <legend class="border-bottom mb-4">Sign In</legend>
+                {{ form|crispy }}
+            </fieldset>
+            <div class="form-group mb-3">
+                <button class="btn btn-outline-info w-100" type="submit">Sign In</button>
+            </div>
+
+            <div class="border-top mx-5">
+                <small class="text-muted mb-5">
+                    Need An Account? <a class="ml-2" href="{% url 'users:register' %}">Sign Up Now</a>
+                </small>
+            </div>
+
+        </form>
+        <script src="{% static 'users/scripts/login.js' %}"></script>
+    </div>
+{% endblock content %}

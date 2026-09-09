@@ -1,0 +1,39 @@
+FROM nginx:stable
+
+# Install build dependencies and tools for capture and decryption
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        build-essential \
+        git \
+        wget \
+        tcpdump \
+        tshark \
+        ca-certificates \
+        libssl-dev && \
+    rm -rf /var/lib/apt/lists/*
+
+# Build libsslkeylog.so for TLS key logging via LD_PRELOAD
+WORKDIR /tmp
+RUN git clone --depth=1 https://github.com/Lekensteyn/wireshark-notes.git && \
+    cd wireshark-notes/src && \
+    make && \
+    install -m 644 libsslkeylog.so /usr/local/lib/libsslkeylog.so && \
+    cd / && \
+    rm -rf /tmp/wireshark-notes
+
+# Directory to hold decrypted key log and captures
+ENV SSLKEYLOGFILE=/captures/tls-keys.log
+ENV CAP_DIR=/captures
+ENV LD_PRELOAD=/usr/local/lib/libsslkeylog.so
+RUN mkdir -p $CAP_DIR /var/log/nginx && chmod 777 $CAP_DIR /var/log/nginx
+
+# Copy NGINX configuration and entrypoint
+COPY ./capture-entrypoint.sh /capture-entrypoint.sh
+COPY ./nginx-wrapper.sh /nginx-wrapper.sh
+RUN chmod +x /capture-entrypoint.sh /nginx-wrapper.sh
+
+# nginx.conf will be supplied at runtime via docker-compose volume mounts
+
+EXPOSE 80 443
+
+ENTRYPOINT ["/capture-entrypoint.sh"] 

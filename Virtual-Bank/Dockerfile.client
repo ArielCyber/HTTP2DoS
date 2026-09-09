@@ -1,0 +1,46 @@
+FROM python:3.12.6
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    libpq-dev gcc --no-install-recommends \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Create a non-root user for security
+RUN useradd -m appuser
+
+# Install dependencies first (for better caching)
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy project files
+COPY --chown=appuser:appuser . .
+
+# Ensure entrypoint script has Unix line endings and is executable
+RUN sed -i 's/\r$//' /app/docker-client-entrypoint.sh && chmod +x /app/docker-client-entrypoint.sh
+
+# Switch to appuser
+USER appuser
+
+# Set working directory for Clients
+WORKDIR /app/clients
+
+# Create staticfiles directory and ensure permissions are correct
+RUN mkdir -p staticfiles && \
+    chmod -R 755 staticfiles
+
+# Run collectstatic for client app
+RUN python manage.py collectstatic --noinput
+
+# Expose port for the client application
+EXPOSE 8040
+
+# Use the entrypoint script
+ENTRYPOINT ["/app/docker-client-entrypoint.sh"]
+
+# Default command (can be overridden by docker-compose)
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8040"]
