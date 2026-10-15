@@ -32,5 +32,12 @@ HTTP2DoS/
 
 If you use this code for your research, please cite our paper:
 ```
-@TBD
+@article{aharon2026http2dos,
+  title={HTTP2DoS: Detecting low-and-slow HTTP/2 DoS attacks with complex transfer-entropy graph-temporal learning},
+  author={Aharon, Udi and Dubin, Ran and Dvir, Amit and Hajaj, Chen},
+  journal={Computers \& Security},
+  pages={105198},
+  year={2026},
+  publisher={Elsevier}
+}
 ```
